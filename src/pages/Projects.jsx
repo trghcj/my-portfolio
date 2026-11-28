@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { projects } from "../projects";
 import { ArrowUpRight, Github } from "lucide-react";
+import { FaChrome } from "react-icons/fa";
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -109,7 +110,7 @@ export default function Projects() {
                     </div>
 
                     {/* Links */}
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                       {p.live && (
                         <a
                           href={p.live}
@@ -118,6 +119,19 @@ export default function Projects() {
                           className="group/btn flex items-center gap-2 font-bold text-orange-600 dark:text-orange-500 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
                         >
                           <span>Live Demo</span>
+                          <ArrowUpRight size={20} className="transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
+                        </a>
+                      )}
+
+                      {p.chromeStore && (
+                        <a
+                          href={p.chromeStore}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/btn flex items-center gap-2 font-bold text-orange-600 dark:text-orange-500 hover:text-orange-700 dark:hover:text-orange-400 transition-colors"
+                        >
+                          <FaChrome size={18} />
+                          <span>Add to Chrome</span>
                           <ArrowUpRight size={20} className="transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                         </a>
                       )}
